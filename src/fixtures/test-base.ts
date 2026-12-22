@@ -31,6 +31,7 @@ import { CartPage } from '@pages/CartPage';
 import { CheckoutStepOnePage } from '@pages/CheckoutStepOnePage';
 import { CheckoutStepTwoPage } from '@pages/CheckoutStepTwoPage';
 import { CheckoutCompletePage } from '@pages/CheckoutCompletePage';
+import { healLocatorFailure } from '../ai/agents/selfHealAgent';
 
 import loginTestData from '@testdata/logintestdata.json';
 
@@ -81,6 +82,7 @@ export type TestFixture =
     validLogin: LoginPage;
     loginWithInventory: InventoryPage;
     loginWithSelectedItem: SelectedItemState;
+    selfHealer: void;
 };
 
 export const test = base.extend<TestFixture>({
@@ -141,6 +143,10 @@ export const test = base.extend<TestFixture>({
         });
     },
 
+    selfHealer: [async ({ page }, use, testInfo) => {
+        await use();
+        await healLocatorFailure(page, testInfo);
+    }, { auto: true }],
 
 })
 export { expect };
